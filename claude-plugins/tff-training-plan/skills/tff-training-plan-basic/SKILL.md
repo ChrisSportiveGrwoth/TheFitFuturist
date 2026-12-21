@@ -1,10 +1,6 @@
 ---
 name: tff-training-plan-basic
 description: "Creates personalized, evidence-based training plans for running, strength, and mixed (concurrent) goals. Runs a structured assessment first, then generates the plan, and adapts it from session feedback. Use when the user asks for a training plan, a workout schedule, a weekly training structure, a running plan for 5k / 10k / half marathon / marathon / ultra, a strength or hypertrophy program, a gym or workout program, couch to 5k, or wants Claude as a personal trainer or fitness coach, or wants an existing plan reviewed and improved. Also applies to German requests such as Trainingsplan, Trainingsplan erstellen, Fitnessplan, Laufplan, Halbmarathon, Marathon, Krafttraining, Muskelaufbau, Hypertrophie, Personal Trainer, or Trainingsplan überprüfen. Not for training machine-learning models or staff training."
-author: TheFitFuturist
-author_url: https://www.thefitfuturist.com
-version: 2.8.0
-license: CC BY-NC 4.0 — Free to use and adapt for personal use. Not for commercial use without permission.
 ---
 
 # TheFitFuturist — Training Plan Skill

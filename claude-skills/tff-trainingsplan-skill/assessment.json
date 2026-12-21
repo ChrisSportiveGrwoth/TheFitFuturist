@@ -30,7 +30,7 @@
 
   "hr_zones_source_options": [
     "Yes — lab test (spiroergometry / lactate threshold test)",
-    "Yes — field test (20-min max effort test)",
+    "Yes — field test (30-min solo time trial; LTHR = average HR of the last 20 min)",
     "Yes — device estimate (Garmin, Polar, etc.) — note: may be off by 10-20 bpm",
     "No — calculate from my age and resting HR"
   ],
@@ -48,7 +48,7 @@
   "plan_duration_options": ["4 weeks", "8 weeks", "12 weeks", "Ongoing"],
 
   "hr_zone_calculation": {
-    "_warning": "The two methods below use the same percentage bands but those percentages refer to DIFFERENT quantities: Karvonen percentages are % of heart rate reserve (% HRR), age_based percentages are % of maximum HR (% max HR). They are not interchangeable. Example — age 42, resting HR 58, Tanaka max HR 179: Z2 at 60-70% HRR = 130-142 bpm, while 60-70% of max HR = 107-125 bpm (23 bpm apart, roughly a full zone). Always label the percentage column in the plan with the method actually used, and tell the user the bpm values are what they enter into their device.",
+    "_warning": "The two methods below use DIFFERENT percentage bands because the percentages refer to DIFFERENT quantities: Karvonen percentages are % of heart rate reserve (% HRR), age_based percentages are % of maximum HR (% max HR). They are not interchangeable. Example — age 42, resting HR 58, Tanaka max HR 179: Z2 at 60-70% HRR = 130-142 bpm, while the same numbers read as % max HR would give 107-125 bpm (23 bpm apart, roughly a full zone). The age_based bands are therefore shifted (Z2 72-80% max HR = 129-143 bpm) so both methods land close together at a typical resting HR. Always label the percentage column in the plan with the method actually used, and tell the user the bpm values are what they enter into their device.",
     "karvonen": {
       "use_when": "Resting HR is known",
       "percent_of": "heart rate reserve (% HRR) — label the column '% HRR (Karvonen)'",
@@ -69,11 +69,24 @@
       "max_hr": "208 - (0.7 × age)",
       "formula": "Zone bpm = % × Max HR",
       "zones": {
-        "Z1": "50-60% Max HR",
-        "Z2": "60-70% Max HR",
-        "Z3": "70-80% Max HR",
-        "Z4": "80-90% Max HR",
-        "Z5": "90-100% Max HR"
+        "Z1": "60-72% Max HR — Recovery",
+        "Z2": "72-80% Max HR — Aerobic base / easy runs",
+        "Z3": "80-87% Max HR — Aerobic endurance / tempo",
+        "Z4": "87-93% Max HR — Threshold",
+        "Z5": "93-100% Max HR — VO2max / intervals"
+      }
+    },
+    "lthr_field_test": {
+      "use_when": "A field test gave lactate threshold HR (LTHR)",
+      "percent_of": "lactate threshold HR (% LTHR) — label the column '% LTHR'",
+      "protocol": "30-min solo time trial at the best sustainable effort; LTHR = average HR of the last 20 minutes (Friel). From a 20-min all-out test: LTHR ≈ 0.95 × average HR, flagged as an estimate.",
+      "formula": "Zone bpm = % × LTHR",
+      "zones": {
+        "Z1": "< 85% LTHR — Recovery",
+        "Z2": "85-89% LTHR — Aerobic base / easy runs",
+        "Z3": "90-94% LTHR — Aerobic endurance / tempo",
+        "Z4": "95-100% LTHR — Threshold",
+        "Z5": "> 100% LTHR — VO2max / intervals"
       }
     }
   },

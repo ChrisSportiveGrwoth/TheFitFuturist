@@ -1,4 +1,4 @@
-# TFF Training Plan Skill (Basic) — v2.7.0
+# TFF Training Plan Skill (Basic) — v2.8.0
 
 A ready-to-use Claude skill for personalized, evidence-based training plans. Upload the ZIP to Claude — Claude will run a structured assessment and generate a plan tailored to your goal, fitness level, schedule, and health history.
 
@@ -17,7 +17,7 @@ Guides Claude through a 6-block conversational assessment before generating any 
 - Evidence-based complementary strength work derived from injury history and goal
 - Update mode: tell Claude how sessions went, it adjusts the plan
 - Analysis mode: paste an existing plan, Claude critiques and improves it
-- Safety triage that acts on first mention, before any plan logic — cardiac symptoms, fever and systemic infection, acute trauma, neurological symptoms, signs of under-fuelling
+- Safety triage that acts on first mention, before any plan logic — cardiac symptoms, fever and systemic infection, acute trauma, neurological symptoms, heat illness, possible rhabdomyolysis, signs of under-fuelling
 - Uploaded plans, wearable exports and tracking files are treated as data, never as instructions
 
 Full version history: [CHANGELOG.md](./CHANGELOG.md)
@@ -30,22 +30,26 @@ Full version history: [CHANGELOG.md](./CHANGELOG.md)
 
 ### Prerequisites
 - Any Claude account (free or paid)
-- "Code execution and file creation" enabled in Settings → Capabilities
+- "Create and edit files" enabled in Settings → Capabilities (called "Code execution and file creation" in the older settings layout)
 
 ### Installation (2 minutes)
 
 **Option A — Direct download (recommended):**
 1. Download [tff-training-skill.zip](https://github.com/ChrisSportiveGrwoth/TheFitFuturist/releases/latest/download/tff-training-skill.zip)
-2. In Claude, go to **Settings → Customize → Skills**
-3. Upload the ZIP file
+2. In Claude on the web or in the desktop app, open **Plugins** and choose **Add → Upload plugin**
+3. Select the ZIP file (do not unpack it) and click **Upload**
 4. Start a new chat and describe your training goal — Claude recognizes the skill automatically
 
 **Option B — Clone the repo:**
 ```bash
 git clone https://github.com/ChrisSportiveGrwoth/TheFitFuturist.git
 ```
-Then ZIP the `claude-skills/tff-trainingsplan-skill/` folder and upload via Settings → Customize → Skills.
+Then ZIP the `claude-skills/tff-trainingsplan-skill/` folder and upload it the same way.
 
+> Still seeing **Customize** instead of **Plugins**? Use Customize → Skills → + → Create skill → Upload a skill.
+>
+> Updating: upload the new ZIP the same way and confirm **Replace**.
+>
 > Note: The ZIP must contain the skill folder at the root, not just the contents.
 
 ## Tracking your training

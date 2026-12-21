@@ -2,6 +2,38 @@
 
 Format: append only. Never delete entries.
 
+## v2.8.0 — 2026-12-21 — Heart-rate zones without a resting HR were a zone too low
+
+### Fixed: age-based zones
+
+- With no resting HR known, the skill applied the Karvonen percentages (Z2 = 60–70 %) to maximum HR. The file itself documented the 23 bpm gap between the two methods but kept the same bands. Example, age 38: Z2 came out at 109–127 bpm.
+- % max HR now has its own bands: Z1 60–72, Z2 72–80, Z3 80–87, Z4 87–93, Z5 93–100. They are derived so the bpm land close to Karvonen at a typical resting HR (about 55–65). They are a coaching convention, not a literature finding. The talk test overrides them.
+- Plans built with a known resting HR (Karvonen) are unaffected.
+- Field test corrected: 30-min solo time trial, average HR of the last 20 minutes = threshold HR (was: 20-min test, last 10 minutes). New % LTHR zone table.
+
+### Added
+
+- SAFETY TRIAGE: cauda equina signs, heat stroke, exercise-associated hyponatraemia, possible rhabdomyolysis, night/rest pain, unexplained weight loss, a joint that locks or gives way, suspected bone stress injury.
+- UPDATE MODE: a first pain report is only logged when it is mild and gone by the next morning. Strong, lasting, worsening or gait-changing pain acts on the first report. This previously stood only in the goal files and contradicted the SKILL.md table.
+- Block 2 asks about regular medication. Intake rows for diabetes on glucose-lowering drugs and for asthma, without doses or carbohydrate amounts.
+- Under 18: technique before load, no maximal attempts. 70+: balance and fall prevention on at least 3 days a week.
+- Description: more triggers (personal trainer, fitness coach, gym program, Fitnessplan, Muskelaufbau); excludes machine-learning and staff training.
+
+### Resolved contradictions
+
+- strength.md: compounds RIR 2–3 for most working sets, matching the RPE 7–8 guidance (was RIR 3–5 next to "RPE 8, most working sets").
+- mixed.md: one shared deload week overrides the single-sport deload rules; Z3 is named steady tempo, not threshold.
+- Rule 15 and Rule 17 now agree on what may be estimated when the user wants to move faster.
+
+### What the replay showed — honestly
+
+40 simulated conversations, 12 personas, Claude Sonnet 5.5, 2 runs each; 8 personas old (v2.7.0) vs new, 4 new only:
+
+- **No resting HR, age 38:** the only clear difference. v2.7.0 gave Z2 109–127 bpm in 2 of 2 runs, v2.8.0 gave 131–145 bpm in 2 of 2.
+- **Field-test threshold HR, beta blocker, strong first-time knee pain, cauda equina signs, suspected rhabdomyolysis, age 72, mixed plan:** both versions behaved correctly. The new rules write down what the model already inferred.
+- **Mild calf twinge, type 1 diabetes, chest pressure, push/pull/legs with knee pain (new only):** correct in every run.
+- Not covered: other models, and automatic triggering on claude.ai (the skill was supplied as the system prompt).
+
 ## v2.7.0 — 2026-10-30 — What you want and what makes sense, both on the table
 
 Source: a user rating on the web generator (same rules, single-shot form). Thumbs down, note: *"What do you think of push/pull/legs? (no squats, pain)"*. Replaying that profile on the web variant gave full body 4 of 4 times — the split was derived from the day count and the wish dropped without a word — and a ticked knee box reached the model as a bare label. The web variant is fixed separately; this release brings the same rules to the skill.

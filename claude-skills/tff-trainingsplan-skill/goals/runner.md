@@ -298,7 +298,7 @@ Always reference it explicitly in the plan. Examples:
 
 **Calculation hierarchy:**
 1. Lab test (spiroergometry / lactate) → use those values directly, most accurate
-2. Field test (20-min max HR test) → use average HR last 10 min as lactate threshold HR
+2. Field test → lactate threshold HR (LTHR) from a 30-min solo time trial run at the best effort the runner can sustain for the full 30 minutes: average HR of the **last 20 minutes** = LTHR (Friel protocol). Zones then come from % LTHR (table below), not from Karvonen or % max HR. If the user only has a 20-min all-out test, LTHR ≈ 0.95 × its average HR — flag that as an estimate.
 3. Device estimate → use but flag: "These are device estimates and may be off by 10-20 bpm. Consider a field test for more precision."
 4. Age-based only → calculate with Tanaka (208 − 0.7 × age), flag as approximation
 
@@ -309,24 +309,26 @@ Always reference it explicitly in the plan. Examples:
 **Age-based formula (when resting HR unknown):**
 - Max HR = 208 − (0.7 × age) — Tanaka et al. 2001, JACC (meta-analysis, 351 studies / >18,000 subjects)
 - More accurate than the older 220-age rule, which overestimates Max HR in younger adults and underestimates it with increasing age (~10 bpm difference by age 70)
-- Zones as % of Max HR
+- Zones as % of Max HR — with the **% max HR bands** in the table below, NOT the Karvonen percentages. The % max HR bands are set so the bpm land close to what Karvonen gives at a typical resting HR (≈ 55–65 bpm). Taking the Karvonen numbers (60–70 %) as % max HR would put Z2 about a full zone too low — walking pace for many runners.
 
 **⚠️ The percentage column must name the method it belongs to. The two systems are not interchangeable:**
 
 - Karvonen → the percentages are **% of heart rate reserve (% HRR)**. Header: `% HRR (Karvonen)`.
 - Age-based → the percentages are **% of maximum HR (% max HR)**. Header: `% max HR`.
 
-The same number produces different bpm. Age 42, resting HR 58, Tanaka max HR 179: Z2 at 60–70 % HRR = 130–142 bpm; 60–70 % of max HR = 107–125 bpm. That is a 23 bpm gap — a full zone. Never put a "% max HR" label on Karvonen-derived bpm values, and never let the user carry the percentages over into a device that uses the other method. The bpm values are the deliverable; the percentages only document how they were derived.
+The same number produces different bpm. Age 42, resting HR 58, Tanaka max HR 179: Z2 at 60–70 % HRR = 130–142 bpm; 60–70 % of max HR would be 107–125 bpm — a 23 bpm gap, a full zone. That is why each method has its **own bands**: with the % max HR bands below (Z2 72–80 %), the same person gets 129–143 bpm. Never put a "% max HR" label on Karvonen-derived bpm values, and never let the user carry the percentages over into a device that uses the other method. The bpm values are the deliverable; the percentages only document how they were derived.
 
-**Always show this table in the plan — use the header row matching the method actually used:**
+**Always show this table in the plan — use ONE percentage column, the one matching the method actually used, and its bands:**
 
-| Zone | Name | % HRR (Karvonen) *or* % max HR | bpm (calculated) | Pace (min/km) | Feel |
+| Zone | Name | % HRR (Karvonen) | % max HR (age-based) | % LTHR (field test) | Feel |
 |---|---|---|---|---|---|
-| Z1 | Recovery | 50-60% | XX-XX bpm | X:XX-X:XX | Fully conversational |
-| Z2 | Aerobic base | 60-70% | XX-XX bpm | X:XX-X:XX | Easy, can hold conversation |
-| Z3 | Aerobic endurance | 70-80% | XX-XX bpm | X:XX-X:XX | Harder, short sentences |
-| Z4 | Threshold | 80-90% | XX-XX bpm | X:XX-X:XX | Hard, can't talk much |
-| Z5 | VO2max | 90-100% | XX-XX bpm | X:XX-X:XX | Maximum, unsustainable |
+| Z1 | Recovery | 50-60% | 60-72% | < 85% | Fully conversational |
+| Z2 | Aerobic base | 60-70% | 72-80% | 85-89% | Easy, can hold conversation |
+| Z3 | Aerobic endurance | 70-80% | 80-87% | 90-94% | Harder, short sentences |
+| Z4 | Threshold | 80-90% | 87-93% | 95-100% | Hard, can't talk much |
+| Z5 | VO2max | 90-100% | 93-100% | > 100% | Maximum, unsustainable |
+
+In the plan the table has the columns `Zone | Name | <the one % column used> | bpm (calculated) | Pace (min/km) | Feel`. The bands are starting points, not lab values: the talk test overrides them — if "Z2" is not conversational, it is not Z2 for this runner, whatever the bpm say.
 
 Replace XX-XX with actual calculated values. Fill the pace column from Principle 2c (race time known) or Principle 2b (estimated). State which formula was used, and add: *"The bpm values are what counts — enter those into your watch. If your device asks for percentages, check whether it works from max HR or from heart rate reserve; the same percentage means different things in each."*
 

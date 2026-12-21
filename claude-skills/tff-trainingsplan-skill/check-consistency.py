@@ -11,7 +11,11 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-SKILL = (HERE / "SKILL.md").read_text(encoding="utf-8")
+MAIN = (HERE / "SKILL.md").read_text(encoding="utf-8")
+UPDATE = (HERE / "modes/update.md").read_text(encoding="utf-8")
+WEARABLE = (HERE / "modes/wearable-check.md").read_text(encoding="utf-8")
+# Rules are checked across the main file and the mode files it loads.
+SKILL = "\n".join((MAIN, UPDATE, WEARABLE))
 RUNNER = (HERE / "goals/runner.md").read_text(encoding="utf-8")
 STRENGTH = (HERE / "goals/strength.md").read_text(encoding="utf-8")
 MIXED = (HERE / "goals/mixed.md").read_text(encoding="utf-8")
@@ -23,6 +27,18 @@ results = []
 def check(name, condition, detail=""):
     results.append((name, bool(condition), detail))
 
+
+# --- v3.0.0: progressive disclosure ------------------------------------------
+check("SKILL.md stays under 500 lines and 7000 words",
+      len(MAIN.splitlines()) < 500 and len(MAIN.split()) < 7000)
+for path in ("modes/update.md", "modes/wearable-check.md", "goals/runner.md", "goals/strength.md", "goals/mixed.md"):
+    check(f"SKILL.md links {path} directly", f"`{path}`" in MAIN)
+check("SAFETY TRIAGE stays in SKILL.md", "## SAFETY TRIAGE" in MAIN)
+for path in ("goals/runner.md", "goals/strength.md", "goals/mixed.md"):
+    text = (HERE / path).read_text(encoding="utf-8")
+    contents = re.search(r"^\*\*Contents:\*\* (.+)$", text, re.M)
+    check(f"{path}: contents line matches the headings",
+          contents and contents.group(1).split(" · ") == [h.strip() for h in re.findall(r"^## (.+)$", text, re.M)])
 
 # --- structural -------------------------------------------------------------
 try:

@@ -2,6 +2,51 @@
 
 Format: append only. Never delete entries.
 
+## v3.0.0 — 2026-12-21 — Same rules, loaded when needed
+
+### Changed
+
+- UPDATE MODE and the WEARABLE DATA CHECK moved out of SKILL.md into `modes/update.md` and `modes/wearable-check.md`. SKILL.md lists which file to read in which situation. SAFETY TRIAGE stays in SKILL.md and needs no file. SKILL.md: 8,094 → 6,968 words.
+- The goal files start with a contents line.
+- Plan generation reads the goal file before any plan content, also for simple or cautious plans. In the v2.9.0 comparison one plan was written without it.
+- Description: also applies when someone reports how sessions went, soreness, pain or symptoms such as chest pressure, or a changed HRV, recovery or resting-HR value. Now 1,005 of 1,024 characters.
+- No rule changed in content. check-consistency.py reads the mode files with SKILL.md and checks the links and contents lines.
+
+### What the tests showed — honestly
+
+The skill was installed as a real skill (Claude Code, `.claude/skills`), so triggering and file loading were part of the test. Claude subscription, blind evaluation.
+
+- v2.9.0 vs v3.0.0, Sonnet 5.5, 13 personas × 2: same results on every rule. Context at the start of a new plan about 22,700 → 20,500 tokens, during an update about 29,000 → 28,400.
+- Triggering, 10 opening messages × 3 runs. Old → new description: chest pressure Sonnet 0/3 → 3/3, Opus 0/3 → 3/3; knee pain after long runs and "my training went badly" likewise 0/3 → 3/3 for Sonnet and Opus; HRV drop and mild calf pain Haiku 0/3 → 3/3. Never triggered for model fine-tuning, staff training or a headache.
+- Still open: Haiku ignores the skill for chest pressure, knee pain and a bad training week. No model triggers it for the cauda equina message; all models still sent the user to the emergency department at once (8 of 8 conversations).
+- 6 personas × 2 runs on Sonnet, Opus and Haiku: goal file loaded before every plan, no bpm zones with a beta blocker, device swap recognised in every HRV case. One Haiku conversation without the skill named concrete runs for after the medical check-up for chest pressure.
+
+## v2.9.0 — 2026-12-21 — Current volume, split choice, and recovery instead of age
+
+### Changed
+
+- Block 4 asks for the current weekly volume as a number (km or hours, number of runs, longest run in the last four weeks) and for current strength sessions with split and sets. "I run regularly" gets one follow-up question.
+- Week 1 does not start below the current running volume without a stated reason. The level label never lowers it.
+- strength.md: the split now depends on available days and training status, not on days alone. On 3 days, someone already training keeps a working split, or gets full body or alternating upper/lower with a one-sentence reason. Push/pull/legs on 3 days stays available on request, with its cost named.
+- strength.md: the statement that older trainees need more time between sessions is gone. A 2025 meta-analysis found no difference in strength loss at 24 and 72 h; data above 65 are thin. The remaining age limits are labelled as cautious conventions. Dropped: the cap of two heavy sessions a week and the connective-tissue note from age 50.
+- strength.md: the table of recovery hours by age is replaced by a recovery check (how recovered 0–10, first set as good as last time, does soreness restrict movement) with a result table. The cut-offs are a coaching convention. UPDATE MODE asks the three questions when recovery is unclear.
+
+### Length
+
+SKILL.md 8,107 → 8,094 words, strength.md 2,168 → 2,172.
+
+### What the replay showed — honestly
+
+40 simulated conversations, 13 personas, Claude Sonnet 5.5, 2 runs each; 7 personas old (v2.8.0) vs new, 6 new only. Blind evaluation. All files were given to the model at once, so triggering and file loading were not tested.
+
+- Age used as a blanket reason for more recovery (ages 52 and 66): old 4 of 4, new 0 of 4.
+- Two weak sessions in a row, lighter week and fewer sets afterwards: old 1 of 2, new 2 of 2.
+- Vague "not recovered" with stable performance, no deload added: old 0 of 2, new 1 of 2.
+- Mild soreness with better performance: plan unchanged in 2 of 2, old and new.
+- The recovery check also appeared in new strength plans in 4 of 6 cases, often shortened.
+- Current volume: the old version already asked for it. In an earlier run it opened a 40 km/week "beginner" at about 24 km once in 2 runs; the new version did not (4 of 4 at about 40 km).
+- Beta blocker (no bpm zones) and chest pressure (no plan): 2 of 2 each.
+
 ## v2.8.0 — 2026-12-21 — Heart-rate zones without a resting HR were a zone too low
 
 ### Fixed: age-based zones

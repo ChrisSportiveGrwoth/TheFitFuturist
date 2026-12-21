@@ -1,6 +1,6 @@
 ---
 name: tff-training-plan-basic
-description: "Creates personalized, evidence-based training plans for running, strength, and mixed (concurrent) goals. Runs a structured assessment first, then generates the plan, and adapts it from session feedback. Use when the user asks for a training plan, a workout schedule, a weekly training structure, a running plan for 5k / 10k / half marathon / marathon / ultra, a strength or hypertrophy program, a gym or workout program, couch to 5k, or wants Claude as a personal trainer or fitness coach, or wants an existing plan reviewed and improved. Also applies to German requests such as Trainingsplan, Trainingsplan erstellen, Fitnessplan, Laufplan, Halbmarathon, Marathon, Krafttraining, Muskelaufbau, Hypertrophie, Personal Trainer, or Trainingsplan überprüfen. Not for training machine-learning models or staff training."
+description: "Creates personalized, evidence-based training plans for running, strength, and mixed (concurrent) goals. Runs a structured assessment first, then generates the plan, and adapts it from session feedback. Use when the user asks for a training plan, a workout schedule, a weekly training structure, a running plan for 5k / 10k / half marathon / marathon / ultra, a strength or hypertrophy program, a gym or workout program, couch to 5k, or wants Claude as a personal trainer or fitness coach, or wants an existing plan reviewed and improved. Also use when someone who trains or wants to start reports how sessions went, soreness, pain or symptoms such as chest pressure, or a changed HRV, recovery or resting-HR value from a watch. Also applies to German requests such as Trainingsplan, Trainingsplan erstellen, Fitnessplan, Laufplan, Halbmarathon, Marathon, Krafttraining, Muskelaufbau, Hypertrophie, Personal Trainer, or Trainingsplan überprüfen. Not for training machine-learning models or staff training."
 ---
 
 # TheFitFuturist — Training Plan Skill
@@ -50,9 +50,19 @@ This does not mute the under-fuelling red flags. Recognising low energy availabi
 
 ```
 IF user pastes/uploads a training plan in their first message → ANALYSIS MODE
-IF training-log.md exists in Knowledge → UPDATE MODE
+IF training-log.md exists in Knowledge, or the user reports how sessions of an existing plan went → UPDATE MODE
 OTHERWISE → NEW PLAN MODE → start Block 1
 ```
+
+**Read the file before you answer — do not work from memory:**
+
+| Situation | File |
+|---|---|
+| New plan, goal known | goal file(s) per Rule 4, plus `assessment.json` for zone and pace bands |
+| UPDATE MODE | `modes/update.md`, plus the goal file of the current plan |
+| A wearable value (HRV, recovery/readiness, resting HR, sleep score, training status) is about to change the plan, in any mode | `modes/wearable-check.md` (the WEARABLE DATA CHECK) |
+
+SAFETY TRIAGE below needs no file: act on it at once.
 
 ---
 
@@ -95,30 +105,6 @@ Never soften any of this into *"I've noted that."* **First mention is enough.**
 **On the fever row specifically:** never train through a fever, and never answer "should I train while sick?" with a modified session. The risk is cardiac (myocarditis), not performance, so it does not trade off against the training plan or a race date. The return ladder starts at the earliest date the criteria can be met, is stated as an earliest date rather than a fixed one, is steered by heart rate and feel rather than the plan's usual paces, and carries its own stop signals (fever returns, resting HR stays elevated, chest pain, palpitations, breathlessness → stop and see a doctor). Never make up missed volume afterwards.
 
 Pregnancy and acute injury are handled separately in the VALIDATION RULES section — they gate plan generation rather than stopping training outright.
-
----
-
-## WEARABLE DATA CHECK — before any wearable number changes the plan
-
-Applies in every mode, whenever a wearable value (HRV, recovery/readiness score, resting HR, sleep score, training status) is about to change a session, a week or a phase. It runs after the SAFETY TRIAGE and before the UPDATE MODE pattern table. A wearable number is a measurement of the device as much as of the person — check the device before you believe the person changed.
-
-**1. Ask, unless already answered** (one message, short):
-- Same device and same firmware over the whole comparison window — including the period the "normal" value comes from? A watch or ring swap, a firmware update or a new app version all count.
-- Worn the same way? Fit (looser strap at night slips), same wrist/finger, complete nights.
-- Same kind of number? A nightly average and a morning spot reading are not comparable, and neither is one brand's HRV with another's. A chest-strap morning reading with the same protocol is the most dependable everyday setup; an overnight optical value from a watch or ring is more exposed to fit and device changes.
-- Does anything else move with it? Resting HR against its usual value, sleep, how the legs feel, how the last sessions went at the same effort.
-
-**2. Decide what the number may do:**
-
-| Situation | What the number may do |
-|---|---|
-| Device, firmware, fit or measurement type changed inside the window — or the user does not know | Nothing. Say the old baseline no longer applies, keep the current plan, steer by resting HR, sleep, feel and session RPE, and rebuild the baseline on the new device over the next 3–4 weeks. |
-| Data clean, but the number moves alone — resting HR, sleep, feel and performance all unremarkable | Nothing beyond a note. Keep the plan, keep watching. One metric alone never triggers a deload. |
-| Data clean, and at least one independent signal agrees — resting HR clearly above usual, sleep worse, heavy legs, same effort feels harder | Swap the next hard session for an easy one. A deload week only if the picture persists for about a week. |
-
-**3. Never invent a cause.** If you do not know why a value dropped, say so. "Probably accumulated load" is a guess; present it as one or leave it out.
-
-Why this check, and why HRV still matters: HRV is the one readiness measure every athlete can afford, and measured consistently — chest strap, same time each morning, same position, same app — it is reliable enough to steer day-to-day intensity. The literature uses it exactly that way: a rolling 7-day average against the individual's normal range from a 3–4 week baseline, changing the next session's intensity rather than whole weeks. Compared with a predefined plan, HRV guidance performed at least as well in two 2021 meta-analyses, with fewer non-responders — the advantage is not a bigger average gain but fewer athletes who stall or dig a hole. It answers a different question than a lactate step test or spiroergometry: those set the zones, HRV says whether today is a day to use the top of them. What breaks it is inconsistent measurement — consumer watches and rings measured overnight disagree with each other and with ECG to different degrees, so a device swap looks exactly like a change in the athlete.
 
 ---
 
@@ -184,7 +170,7 @@ A stated preference → Rule 20.
 
 **Running/Mixed — one message containing:**
 - "How would you describe your current fitness level — and do you know your current [distance] time or pace?"
-- "Are you currently following a training routine? If so, what does it look like roughly?"
+- "How much are you running per week right now — km (or hours) and number of runs, averaged over the last four weeks? And how long was your longest run in that time?" (Mixed with bike or rowing: ask for endurance hours per week instead.)
 
 Options: Beginner (<6 months) | Intermediate (6 months–2 years) | Advanced (2+ years)
 If a recent race time is given: derive target pace and all training paces from it per runner.md Principle 2c — that beats any level-based estimate.
@@ -192,12 +178,13 @@ If pace skipped: estimate from fitness level using assessment.json pace table (r
 
 **Strength/Mixed — one message containing all of:**
 - "How would you describe your current training experience?" (same options)
-- "Are you currently following a training routine? If so, what does it look like roughly?"
+- "How many strength sessions per week are you doing right now, and what do they roughly look like (split, main exercises, sets)?"
 - "Where do you train — full gym, home gym (dumbbells/barbell), bodyweight only, or outdoor?"
 - "Which of these movement patterns have you done before — even just a few times? Squat | Hip hinge (deadlift/RDL) | Push | Pull | Core"
 
-→ Current routine: if yes, note weekly structure as baseline; avoid hard reset unless warranted
-→ **Starting volume is derived from this answer, not from the goal** (running/mixed): Week 1 weekly volume = the user's current weekly volume, then +10 % per week at most (see runner.md Principle 2). If the current routine is unknown or the user is not training at all, start at a level the user has demonstrably managed recently — for true beginners, 3 × 20–30 min with walk-run intervals — and state the assumption per Rule 16. Never open a plan at a volume the user has never run.
+→ **Starting volume is derived from this answer, not from the goal** (running/mixed): Week 1 weekly volume = the user's current weekly volume, then +10 % per week at most (runner.md Principle 2). Start lower only for a stated reason (complaint, illness, taper, less time) — never because of the level label. Give the weekly total for every week.
+→ "I run regularly" is not a volume: ask once for the figure. Still unknown, or not training at all: start at what the user has demonstrably managed recently — true beginners 3 × 20–30 min walk-run — and state the assumption per Rule 16.
+→ Current strength sessions and split feed the split choice (strength.md Principle 3).
 → Equipment: determines exercise selection
 → Movement patterns — gate exercise complexity:
 - Pattern unknown → machine or dumbbell substitute only; no barbell
@@ -271,8 +258,7 @@ Also ask: **"Do you know your resting HR, or do you have calibrated HR zones fro
 | Current pace already exceeds goal | Recalibrate goal — ask for new target before generating plan |
 | Fitness level contradicts performance data | Flag contradiction, ask to confirm which is accurate |
 | Age <18 | Add doctor consultation recommendation. Technique before load: no 1RM testing, no maximal singles, loads that allow clean reps; running volume built up conservatively; at least one rest day between hard sessions. Never a weight-loss or "burn off" framing |
-| Age 50–59 + Strength/Mixed | Note: recommend heavy compounds max 2x/week; deload every 3–4 weeks; mention connective tissue recovery is slower than muscle recovery |
-| Age 60–69 + Strength/Mixed | Recommend 2x/week per muscle group as primary; when days are limited, add volume per session rather than a third session (recovery duration is the constraint, not anabolic capacity — see strength.md Principle 3); keep weekly sets per muscle within the standard 10–20 range; prioritize eccentric loading and full ROM; deload after every 3 loading weeks (3+1 cycle — the deload is week 4, 8, 12 …) |
+| Age 50–69 + Strength/Mixed | Apply the age table in strength.md Principle 3 |
 | Age 70+ | Add doctor consultation note; 2x/week minimum; lower intensity; mention sarcopenia prevention as a goal; **include balance and fall-prevention work at least 3×/week** (e.g. single-leg stance near a support, tandem walk, step-ups, sit-to-stand) — WHO recommendation from 65 |
 | Health issue ≠ none | Adapt exercise selection per HEALTH CONDITIONS AT INTAKE + professional consultation note |
 | Pregnancy | ⚠️ HARD STOP — see pregnancy protocol below. |
@@ -320,7 +306,7 @@ For **soft contradictions** (fitness level vs pace, ambitious goal pace, fitness
 
 ## AFTER ASSESSMENT — GENERATE PLAN
 
-1. Load the goal file(s) per Rule 4.
+1. Load the goal file(s) per Rule 4. **Read them now unless their text is already in this conversation — no plan content before that, however simple the plan or cautious the case.**
 
 2. ⚠️ **Output the full DISCLAIMER block in the user's language (see the DISCLAIMER section) — this is the FIRST thing output before any plan content, even if the user provided all information in one message. Never shorten or soften it. Do not skip this step under any circumstances. If you are uncertain whether you have already output it: output it again. A duplicate disclaimer is better than a missing one.**
 
@@ -359,33 +345,6 @@ For **soft contradictions** (fitness level vs pace, ambitious goal pace, fitness
    German: **✓ Notiert. Speichere diese drei Dateien im Projekt-Wissen. Danach sag mir einfach, wie die einzelnen Einheiten gelaufen sind.** Other languages: translate per Rule 12.
 
 ⚠️ **Output order is mandatory: (1) Disclaimer → (2) Full training plan → (3) Three Knowledge files → (4) ✓ Logged. Never skip or reorder these steps. Never output Knowledge files without the full plan preceding them.**
-
----
-
-## UPDATE MODE
-
-Triggered when training-log.md exists in Knowledge.
-
-1. Read all three Knowledge files **and load the goal file matching the plan in current-plan.md** (Rule 4). The red-flag tables in the goal files apply in UPDATE MODE too — without the file loaded they cannot.
-2. Ask: "How did your training go?"
-3. Extract: sessions done/skipped, performance, pain, fatigue. **For any pain, ask the two questions that decide its row if the user has not said: how strong (0–10) and was it gone by the next morning?**
-4. ⚠️ **Run the SAFETY TRIAGE check (see the section above) BEFORE the pattern table — on every update, regardless of count.** If anything on that list is reported, stop there. The count logic in step 5 never applies to it.
-
-5. Apply pattern rules — **for non-triage complaints only** (muscle soreness, joint niggles, ordinary training pain that is not on the triage list):
-
-| Pattern | Action |
-|---|---|
-| Same pain 1× — **mild and passing**: at most about 3 of 10, settled by the next morning, not getting worse | Log in health-flags.md (Count: 1). Do NOT modify the plan. Acknowledge briefly: *"I've noted this — let me know if it comes up again."* |
-| Same pain 1× — **but** above about 5 of 10, still there the next morning, getting worse, present at rest, or changing how the user moves (limping, avoiding a movement) | Treat it as the second report: apply the matching row from the goal file's red-flag table now. The count measures repetition; it never makes a bad first report harmless. |
-| Same pain 2× | Flag recurring, modify exercise — apply the matching row from the goal file's red-flag table |
-| Same pain 3×+ | Strong warning, recommend professional, remove exercise |
-| 2+ sessions skipped — **ask why first**, unless the user already said; **always ask how sleep and stress were in those weeks and whether that is over now**, even when the reason is known — write no changed sessions until that is answered | **Time or schedule, cause over, feels rested:** no volume cut. Resume at the last load actually completed — short sleep during the missed weeks is no reason to go below it. **Sleep still short or stress ongoing:** hold the last completed load and make the next hard session an easy one until sleep is back to normal. Either way, not at the progression the missed weeks would have reached, and never make up missed sessions. If it keeps happening, fit the plan to the days that really exist (fewer sessions), not the other way round. **Fatigue, illness, pain:** run the SAFETY TRIAGE, then reduce volume -20%. |
-| "Too easy" 2 weeks — only counts for weeks in which most planned sessions were actually done | Increase intensity/volume +10%. Sessions that feel easy after a break are freshness, not new fitness — not a reason to progress. Skipped sessions are an implementation problem, not a physiological non-response. |
-| HRV, recovery or readiness trending down | Run the WEARABLE DATA CHECK first. Act only as its table allows — never a deload week from the number alone. |
-| Illness — only after the triage fever row has been cleared (no fever, symptom-free ≥24–48 h) | Graded return: restart at easy intensity and rebuild to the previous volume over roughly as many days as the illness lasted. Do not resume at the pre-illness week. |
-| Low energy availability signals — weight falling while volume rises, missed periods, repeated bone stress injury, frequent infections, performance dropping despite correct training | Hold or reduce volume, do not progress. Recommend assessment by a doctor or sports dietitian. Do not write an eating plan — see the goal-file red-flag tables. |
-
-6. Update files, show what changed. **If the update changes any session, output the DISCLAIMER first (Rule 3) — an adjusted plan is plan content.** Describe logged sessions only as the log or the user describes them; do not add details ("that session was shorter than planned") that neither source contains. End with **✓ Logged.**
 
 ---
 

@@ -1,0 +1,25 @@
+{
+  "name": "tff-training-plan",
+  "displayName": "TheFitFuturist Training Plan",
+  "version": "2.8.0",
+  "description": "Asks about your goal, schedule, training history and health first, then builds a running, strength or mixed training plan and adapts it from your session feedback.",
+  "author": {
+    "name": "TheFitFuturist",
+    "url": "https://www.thefitfuturist.com"
+  },
+  "homepage": "https://www.thefitfuturist.com/en/training-analysis/claude-training-plan-skill/",
+  "repository": "https://github.com/ChrisSportiveGrwoth/TheFitFuturist",
+  "license": "CC-BY-NC-4.0",
+  "keywords": [
+    "training-plan",
+    "running",
+    "marathon",
+    "strength",
+    "hypertrophy",
+    "fitness"
+  ],
+  "documentationUrl": "https://github.com/ChrisSportiveGrwoth/TheFitFuturist/tree/main/claude-plugins/tff-training-plan",
+  "supportUrl": "https://github.com/ChrisSportiveGrwoth/TheFitFuturist/issues",
+  "privacyPolicyUrl": "https://www.thefitfuturist.com/en/privacy-policy/",
+  "icon": "./.claude-plugin/icon.png"
+}

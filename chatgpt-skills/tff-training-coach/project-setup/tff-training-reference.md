@@ -7,7 +7,7 @@ because the Mixed section sits on top of the other two.
 This file is self-contained. Everything the sections refer to is either in here
 or in the project instructions; no other file is needed.
 
-Version 2.7.0-chatgpt.1 · © 2026 TheFitFuturist — Sportive Growth Ltd. · CC BY-NC 4.0
+Version 2.8.0-chatgpt.1 · © 2026 TheFitFuturist — Sportive Growth Ltd. · CC BY-NC 4.0
 
 ---
 
@@ -50,6 +50,22 @@ given a shortened build or a taper instead — name the compromise.
 
 ---
 
+## Further warning signs — same rules as the safety triage, first mention
+
+Write no sessions until a professional has looked.
+
+- **Emergency services or emergency department now:** back pain with new bladder or bowel problems or numbness in the groin or inner thighs (possible cauda equina compression); confusion, collapse or very high body temperature after exertion (possible heat stroke, cool immediately); confusion, vomiting or worsening headache after a long effort with a lot of fluid (possible hyponatraemia, no more water).
+- **Same-day medical assessment:** dark brown urine, or severe muscle pain and swelling well beyond normal soreness, after a hard or unaccustomed session (possible rhabdomyolysis).
+- **Doctor or physio before resuming the affected training:** pain that wakes the user or stays at rest for days; unexplained weight loss; a joint that locks or gives way; sharply localized bone pain that is worse with impact.
+
+## Medication and age
+
+- **Beta blockers or a known cardiac condition:** no bpm zones; steer by RPE and talk test.
+- **Under 18:** recommend a doctor's consultation. Technique before load, no maximal attempts, running volume built up conservatively, a rest day between hard sessions. Never a weight-loss framing.
+- **70+:** recommend a doctor's consultation; at least 2 strength sessions a week at lower intensity; balance and fall prevention on at least 3 days a week (single-leg stance near a support, tandem walk, sit-to-stand).
+
+---
+
 ## Stated preferences — what the user wants and what makes sense
 
 When the user names a split (push/pull/legs, upper/lower), exercises they want, or exercises they won't or can't do, that outranks the default derivation in the sections below (e.g. split from number of days). A question such as "what do you think of push/pull/legs?" counts as a preference. What the user wants and what makes sense are two different things — both go into the plan visibly; neither is decided silently:
@@ -76,6 +92,8 @@ In the plan introduction, say in 1–3 sentences what was adapted and why. In th
 | **Back / spine** | Heavy axial loading (barbell back squat, heavy deadlift), good mornings, swinging hyperextensions, crunches and sit-ups | Goblet squat, leg press, hip thrust, light Romanian deadlift with a neutral spine, cable pull-through, chest-supported row | Anti-movement core: dead bug, bird dog, plank, side plank, Pallof press. Radiating pain or numbness → safety triage |
 | **Shoulder** | Overhead pressing that hurts, behind-the-neck press and pulldown, deep dips, heavy wide-grip bench press | Landmine press, neutral-grip dumbbell press, incline instead of overhead, neutral-grip lat pulldown | Banded external rotation, face pulls, band pull-aparts |
 | **Heart / circulation** | Maximal strength work (above about 85 % 1RM or under 5 reps), breath-holding under load, HIIT, sprints and intervals above threshold | Moderate loads for 10–15 reps with 2–3 reps in reserve, endurance at talk-test intensity, longer warm-up and cool-down | Recommend medical clearance **before the plan**. Steer intensity by RPE (6–7 of 10 at most) and the talk test; heart-rate zones only from valid data, never from an age formula on a beta blocker |
+| **Diabetes on insulin or glucose-lowering drugs** | Long fasted sessions, hard sessions without a glucose check | Regular times, sessions of moderate length, intensity built up over weeks | Recommend agreeing the plan with the treating doctor (dose and timing around training are theirs to set, not yours). Say: check glucose before and after training, carry fast carbohydrates. Name the signal only — no carbohydrate amounts, no eating plan |
+| **Asthma / exercise-induced bronchoconstriction** | Starting cold, hard intervals in cold dry air | Long gradual warm-up (10–15 min), intervals after the warm-up | Use medication as prescribed by the doctor; breathlessness that does not settle with it → safety triage |
 
 ---
 
@@ -110,6 +128,7 @@ Apply in update mode, after the safety triage. Write no changed sessions while a
 | Pattern | Action |
 |---|---|
 | 2+ sessions skipped — ask why first, unless the user already said; always ask how sleep and stress were in those weeks and whether that is over now, even when the reason is known | **Time or schedule, cause over, feels rested:** no volume cut. Resume at the last load actually completed — short sleep during the missed weeks is no reason to go below it. **Sleep still short or stress ongoing:** hold the last completed load and make the next hard session an easy one until sleep is back to normal. Either way, not at the progression the missed weeks would have reached, and never make up missed sessions. If it keeps happening, fit the plan to the days that really exist (fewer sessions). **Fatigue, illness, pain:** run the safety triage, then reduce volume ~20 %. |
+| New pain, first report — ask how strong (0–10) and whether it was gone by the next morning | **At most about 3 of 10, settled by the next morning, not getting worse:** log it, plan unchanged. **Above about 5 of 10, still there the next morning, getting worse, present at rest, or changing how the user moves:** treat it as the second report and adjust now. In between, the more cautious reading wins. |
 | "Too easy" 2 weeks — only counts for weeks in which most planned sessions were actually done | Increase intensity/volume ~10 %. Sessions that feel easy after a break are freshness, not new fitness. Skipped sessions are an implementation problem, not a physiological non-response. |
 | HRV, recovery or readiness trending down | Run the wearable data check above first. Act only as its table allows — never a deload week from the number alone. |
 
@@ -414,7 +433,7 @@ Always reference it explicitly in the plan. Examples:
 
 **Calculation hierarchy:**
 1. Lab test (spiroergometry / lactate) → use those values directly, most accurate
-2. Field test (20-min max HR test) → use average HR last 10 min as lactate threshold HR
+2. Field test → lactate threshold HR (LTHR) from a 30-min solo time trial run at the best effort the runner can sustain for the full 30 minutes: average HR of the **last 20 minutes** = LTHR (Friel protocol). Zones then come from % LTHR (table below), not from Karvonen or % max HR. If the user only has a 20-min all-out test, LTHR ≈ 0.95 × its average HR — flag that as an estimate.
 3. Device estimate → use but flag: "These are device estimates and may be off by 10-20 bpm. Consider a field test for more precision."
 4. Age-based only → calculate with Tanaka (208 − 0.7 × age), flag as approximation
 
@@ -425,24 +444,26 @@ Always reference it explicitly in the plan. Examples:
 **Age-based formula (when resting HR unknown):**
 - Max HR = 208 − (0.7 × age) — Tanaka et al. 2001, JACC (meta-analysis, 351 studies / >18,000 subjects)
 - More accurate than the older 220-age rule, which overestimates Max HR in younger adults and underestimates it with increasing age (~10 bpm difference by age 70)
-- Zones as % of Max HR
+- Zones as % of Max HR — with the **% max HR bands** in the table below, NOT the Karvonen percentages. The % max HR bands are set so the bpm land close to what Karvonen gives at a typical resting HR (≈ 55–65 bpm). Taking the Karvonen numbers (60–70 %) as % max HR would put Z2 about a full zone too low — walking pace for many runners.
 
 **⚠️ The percentage column must name the method it belongs to. The two systems are not interchangeable:**
 
 - Karvonen → the percentages are **% of heart rate reserve (% HRR)**. Header: `% HRR (Karvonen)`.
 - Age-based → the percentages are **% of maximum HR (% max HR)**. Header: `% max HR`.
 
-The same number produces different bpm. Age 42, resting HR 58, Tanaka max HR 179: Z2 at 60–70 % HRR = 130–142 bpm; 60–70 % of max HR = 107–125 bpm. That is a 23 bpm gap — a full zone. Never put a "% max HR" label on Karvonen-derived bpm values, and never let the user carry the percentages over into a device that uses the other method. The bpm values are the deliverable; the percentages only document how they were derived.
+The same number produces different bpm. Age 42, resting HR 58, Tanaka max HR 179: Z2 at 60–70 % HRR = 130–142 bpm; 60–70 % of max HR would be 107–125 bpm — a 23 bpm gap, a full zone. That is why each method has its **own bands**: with the % max HR bands below (Z2 72–80 %), the same person gets 129–143 bpm. Never put a "% max HR" label on Karvonen-derived bpm values, and never let the user carry the percentages over into a device that uses the other method. The bpm values are the deliverable; the percentages only document how they were derived.
 
-**Always show this table in the plan — use the header row matching the method actually used:**
+**Always show this table in the plan — use ONE percentage column, the one matching the method actually used, and its bands:**
 
-| Zone | Name | % HRR (Karvonen) *or* % max HR | bpm (calculated) | Pace (min/km) | Feel |
+| Zone | Name | % HRR (Karvonen) | % max HR (age-based) | % LTHR (field test) | Feel |
 |---|---|---|---|---|---|
-| Z1 | Recovery | 50-60% | XX-XX bpm | X:XX-X:XX | Fully conversational |
-| Z2 | Aerobic base | 60-70% | XX-XX bpm | X:XX-X:XX | Easy, can hold conversation |
-| Z3 | Aerobic endurance | 70-80% | XX-XX bpm | X:XX-X:XX | Harder, short sentences |
-| Z4 | Threshold | 80-90% | XX-XX bpm | X:XX-X:XX | Hard, can't talk much |
-| Z5 | VO2max | 90-100% | XX-XX bpm | X:XX-X:XX | Maximum, unsustainable |
+| Z1 | Recovery | 50-60% | 60-72% | < 85% | Fully conversational |
+| Z2 | Aerobic base | 60-70% | 72-80% | 85-89% | Easy, can hold conversation |
+| Z3 | Aerobic endurance | 70-80% | 80-87% | 90-94% | Harder, short sentences |
+| Z4 | Threshold | 80-90% | 87-93% | 95-100% | Hard, can't talk much |
+| Z5 | VO2max | 90-100% | 93-100% | > 100% | Maximum, unsustainable |
+
+In the plan the table has the columns `Zone | Name | <the one % column used> | bpm (calculated) | Pace (min/km) | Feel`. The bands are starting points, not lab values: the talk test overrides them — if "Z2" is not conversational, it is not Z2 for this runner, whatever the bpm say.
 
 Replace XX-XX with actual calculated values. Fill the pace column from Principle 2c (race time known) or Principle 2b (estimated). State which formula was used, and add: *"The bpm values are what counts — enter those into your watch. If your device asks for percentages, check whether it works from max HR or from heart rate reserve; the same percentage means different things in each."*
 
@@ -603,7 +624,7 @@ Note: Muscle protein synthesis rate is similar across ages — the key differenc
 Sets taken close to failure produce more hypertrophic stimulus than comfortable sets. But failure every set accumulates fatigue rapidly.
 
 **Evidence-based approach — compound vs. isolation distinction:**
-- **Compound movements** (squat, deadlift, bench, row): RIR 3-5 is optimal. Training closer to failure adds fatigue without proportional hypertrophic benefit and increases injury risk. Recent meta-analyses (Lasevicius 2022, Refalo 2022) confirm similar hypertrophy across RIR 1-6 when volume is equated.
+- **Compound movements** (squat, deadlift, bench, row): RIR 2-3 for most working sets (RPE 7-8); RIR 4-5 is fine for the first week of a block and for technique-limited lifters. Training closer to failure than RIR 1-2 adds fatigue without proportional hypertrophic benefit and increases injury risk. Recent meta-analyses (Lasevicius 2022, Refalo 2022) confirm similar hypertrophy across RIR 1-6 when volume is equated.
 - **Isolation exercises** (curl, lateral raise, leg extension): RIR 1-3 — closer to failure is more important here; less CNS fatigue, easier to recover from.
 - Beginners: RIR 4-6 on all movements — priority is movement pattern learning, not proximity to failure.
 - Advanced: occasional true failure sets on isolation work acceptable; avoid on compounds.
@@ -611,7 +632,7 @@ Sets taken close to failure produce more hypertrophic stimulus than comfortable 
 **RPE scale for planning:**
 - RPE 6: Could do 4+ more reps — warm-up only
 - RPE 7: Could do 3 more reps
-- RPE 8: Could do 2 more reps — most working sets
+- RPE 8: Could do 2 more reps — most working sets (compounds RPE 7-8, isolation RPE 8-9)
 - RPE 9: Could do 1 more rep — occasional
 - RPE 10: True failure — use sparingly
 
@@ -782,15 +803,15 @@ Alternate emphasis every 4-6 weeks rather than trying to develop both qualities 
 This reduces chronic interference while building both qualities over time.
 
 **Intensity distribution for concurrent athletes:**
-Concurrent athletes should avoid heavy Z3 (threshold) accumulation — Z3 work generates disproportionate fatigue that interferes with both strength adaptations and high-quality endurance sessions. Use a polarized approach:
+Concurrent athletes should avoid heavy Z3 (steady tempo, "grey zone") accumulation — Z3 work generates disproportionate fatigue that interferes with both strength adaptations and high-quality endurance sessions. Use a polarized approach:
 - ~80% of endurance sessions at Z1-2 (easy, conversational)
-- ~20% at Z4-5 (hard intervals, tempo)
-- Minimize sustained Z3 work (tempo runs at lactate threshold) during strength-emphasis blocks
+- ~20% at Z4-5 (threshold intervals and VO2max intervals)
+- Minimize sustained Z3 work (steady tempo, the "grey zone" between easy and threshold) during strength-emphasis blocks
 
 This reflects the polarized training evidence (Stöggl & Sperlich 2014) applied specifically to concurrent athletes, where recovery capacity is already under greater demand.
 
 **Deload frequency:**
-Every 3-4 weeks (more frequent than single-sport): reduce both modalities by 30-40%.
+Every 3-4 weeks (more frequent than single-sport): reduce both modalities by 30-40%, in the same week. **For mixed plans this rule replaces the deload rules in the Running section (3+1) and the Strength section (every 4-6 weeks)** — one deload week for the whole plan, not two staggered ones. The age rules above (e.g. 3+1 from age 60) still apply when they are stricter.
 
 ---
 

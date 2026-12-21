@@ -66,6 +66,20 @@ Create a Claude Project, add the three files to its Project Knowledge, and start
 
 Without a Project, Claude has no memory of the previous chat: it will generate a fresh plan instead of adapting the existing one. If you prefer to work without a Project, paste the contents of `current-plan.md` and `training-log.md` into the new chat manually.
 
+## Safety and liability
+
+**Use at your own risk.** The plans are written by an AI and can contain
+mistakes. They are general training information for adults and replace neither
+medical advice nor a coach. Check with a doctor before you start if you have
+complaints or a medical condition, take medication or are pregnant. Stop
+immediately if you get chest pain, dizziness, breathlessness or severe pain, and
+seek medical help.
+
+TheFitFuturist and Sportive Growth Ltd. provide this free of charge and guarantee
+neither accuracy nor training results. For intent, gross negligence and injury to
+life, body or health, the statutory rules apply, as they do for product liability.
+Beyond that, liability is excluded to the extent permitted by law.
+
 ## License
 
 © 2026 TheFitFuturist — Sportive Growth Ltd.

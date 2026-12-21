@@ -71,9 +71,14 @@ Tested in the ChatGPT app with two personas.
 - Nothing in this repository constitutes medical, health, or professional
   coaching advice. Always consult a qualified professional before starting
   any training program.
-- TheFitFuturist and Sportive Growth Ltd. accept no liability for any
-  injury, health issue, or other damage arising from the use of these
-  skills or the plans they generate.
+- Check with a doctor before you start if you have complaints or a medical
+  condition, take medication or are pregnant. Stop immediately if you get chest
+  pain, dizziness, breathlessness or severe pain, and seek medical help.
+- TheFitFuturist and Sportive Growth Ltd. provide everything here free of charge
+  and guarantee neither accuracy nor results. For intent, gross negligence and
+  injury to life, body or health, the statutory rules apply, as they do for
+  product liability. Beyond that, liability is excluded to the extent permitted
+  by law.
 - Scores and benchmark results reflect performance under specific test
   conditions and do not guarantee equivalent results in real-world use.
 

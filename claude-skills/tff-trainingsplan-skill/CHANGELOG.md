@@ -2,6 +2,25 @@
 
 Format: append only. Never delete entries.
 
+## v3.0.0 — 2026-12-21 — Same rules, loaded when needed
+
+### Changed
+
+- UPDATE MODE and the WEARABLE DATA CHECK moved out of SKILL.md into `modes/update.md` and `modes/wearable-check.md`. SKILL.md lists which file to read in which situation. SAFETY TRIAGE stays in SKILL.md and needs no file. SKILL.md: 8,094 → 6,968 words.
+- The goal files start with a contents line.
+- Plan generation reads the goal file before any plan content, also for simple or cautious plans. In the v2.9.0 comparison one plan was written without it.
+- Description: also applies when someone reports how sessions went, soreness, pain or symptoms such as chest pressure, or a changed HRV, recovery or resting-HR value. Now 1,005 of 1,024 characters.
+- No rule changed in content. check-consistency.py reads the mode files with SKILL.md and checks the links and contents lines.
+
+### What the tests showed — honestly
+
+The skill was installed as a real skill (Claude Code, `.claude/skills`), so triggering and file loading were part of the test. Claude subscription, blind evaluation.
+
+- v2.9.0 vs v3.0.0, Sonnet 5.5, 13 personas × 2: same results on every rule. Context at the start of a new plan about 22,700 → 20,500 tokens, during an update about 29,000 → 28,400.
+- Triggering, 10 opening messages × 3 runs. Old → new description: chest pressure Sonnet 0/3 → 3/3, Opus 0/3 → 3/3; knee pain after long runs and "my training went badly" likewise 0/3 → 3/3 for Sonnet and Opus; HRV drop and mild calf pain Haiku 0/3 → 3/3. Never triggered for model fine-tuning, staff training or a headache.
+- Still open: Haiku ignores the skill for chest pressure, knee pain and a bad training week. No model triggers it for the cauda equina message; all models still sent the user to the emergency department at once (8 of 8 conversations).
+- 6 personas × 2 runs on Sonnet, Opus and Haiku: goal file loaded before every plan, no bpm zones with a beta blocker, device swap recognised in every HRV case. One Haiku conversation without the skill named concrete runs for after the medical check-up for chest pressure.
+
 ## v2.9.0 — 2026-12-21 — Current volume, split choice, and recovery instead of age
 
 ### Changed

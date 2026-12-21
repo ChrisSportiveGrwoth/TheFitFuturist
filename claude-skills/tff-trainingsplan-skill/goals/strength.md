@@ -5,6 +5,8 @@ license: CC BY-NC 4.0
 
 # Goal: Strength / Muscle Building
 
+**Contents:** How to use this file · Principle 1: Goal Distinction · Principle 2: Progressive Overload · Principle 3: Volume and Frequency · Principle 4: Proximity to Failure · Principle 5: Exercise Selection · Principle 6: Recovery · Principle 7: Red Flags — Adapt or Stop
+
 ## How to use this file
 
 These are principles, not templates. Use them to reason about the user's specific situation and derive the optimal plan. The goal distinction (maximal strength vs. hypertrophy) matters — clarify it before planning.
@@ -182,7 +184,7 @@ Performance outweighs soreness, which tracks muscle damage poorly. The cut-offs 
 
 ## Principle 7: Red Flags — Adapt or Stop
 
-**When these actions apply:** the rows below take effect on the **second report of the same complaint, or on the first report if the user describes it as persistent, worsening, or present outside training** — this matches the count logic in SKILL.md UPDATE MODE, where a single, mild, first-time complaint is logged rather than acted on. The **emergency rows act immediately, on the first mention, regardless of count**, and are part of the SAFETY TRIAGE list in SKILL.md.
+**When these actions apply:** the rows below take effect on the **second report of the same complaint, or on the first report if the user describes it as persistent, worsening, or present outside training** — this matches the count logic in `modes/update.md`, where a single, mild, first-time complaint is logged rather than acted on. The **emergency rows act immediately, on the first mention, regardless of count**, and are part of the SAFETY TRIAGE list in SKILL.md.
 
 | Signal | Reasoning | Action | Trigger |
 |---|---|---|---|

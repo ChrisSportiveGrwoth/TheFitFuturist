@@ -1,5 +1,7 @@
 # Goal: Running / Endurance
 
+**Contents:** How to use this file · Principle 1: Training Intensity Distribution (TID) by Distance · Principle 2: Periodization by Distance · Principle 2b: Pace Estimation (when user doesn't know their times) · Principle 2c: From a Known Race Time to Target Pace and Training Paces · Principle 3: Session Types, Purpose and Introduction Timing · Principle 4: Recovery Times · Principle 5: Strength & Plyometric Training (Strongly Recommended for All Runner Types) · Principle 5b: Wearable Data Integration · Principle 6: Heart Rate Zones — Output Wherever the Data Allows · Principle 7: Mobility, Flexibility & Cross-Training · Principle 8: Red Flags
+
 ## How to use this file
 
 Running is not one goal — it is a spectrum. A 5k runner and a marathon runner need fundamentally different training. Always identify the user's primary running distance or format before applying any principle.
@@ -272,7 +274,7 @@ Always reference it explicitly in the plan. Examples:
 - "Your WHOOP recovery scores averaged X% over the last 4 weeks — I'll treat a red day as a reason to check how you feel, not as an automatic swap."
 - "Your Oura HRV dipped last week. Before that changes anything: same ring, same firmware, and did resting HR or sleep move too?"
 
-**Before a wearable value changes the plan:** run the WEARABLE DATA CHECK in SKILL.md. A device swap or firmware update inside the export window invalidates the old baseline — say so instead of comparing across it.
+**Before a wearable value changes the plan:** run the WEARABLE DATA CHECK (`modes/wearable-check.md`). A device swap or firmware update inside the export window invalidates the old baseline — say so instead of comparing across it.
 
 **If no wearable data:** use assessment answers only.
 
@@ -356,7 +358,7 @@ Recommend cross-training when: injury risk is high, user is coming back from inj
 
 ## Principle 8: Red Flags
 
-**When these actions apply:** the overuse rows below take effect on the **second report of the same complaint, or on the first report if the user describes it as persistent, worsening, or present at rest** — this matches the count logic in SKILL.md UPDATE MODE, where a single, mild, first-time complaint is logged rather than acted on. The **emergency row is different: it acts immediately, on the first mention, regardless of count**, and is part of the SAFETY TRIAGE list in SKILL.md.
+**When these actions apply:** the overuse rows below take effect on the **second report of the same complaint, or on the first report if the user describes it as persistent, worsening, or present at rest** — this matches the count logic in `modes/update.md`, where a single, mild, first-time complaint is logged rather than acted on. The **emergency row is different: it acts immediately, on the first mention, regardless of count**, and is part of the SAFETY TRIAGE list in SKILL.md.
 
 | Signal | Reasoning | Action | Trigger |
 |---|---|---|---|

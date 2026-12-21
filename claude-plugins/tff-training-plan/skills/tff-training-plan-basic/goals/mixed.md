@@ -1,5 +1,7 @@
 # Goal: Mixed (Strength + Endurance)
 
+**Contents:** How to use this file · Principle 1: The Interference Effect — What It Actually Is · Principle 2: Sequencing — Within Session and Between Sessions · Principle 3: Priority Hierarchy · Principle 4: Periodization for Mixed Training · Principle 4b: Minimum Exercise Anchors · Principle 5: Session Planning Logic · Principle 6: Cardio Modality Choice · Principle 7: Red Flags Specific to Mixed Training
+
 ## How to use this file
 
 These are principles for concurrent training. This file is **not self-sufficient**: load `runner.md` and `strength.md` alongside it — the principles in both apply, and this file adds the interference management layer on top. This is the one case where SKILL.md Rule 4 expects more than one goal file; for a single-modality goal, only that goal's file is loaded.

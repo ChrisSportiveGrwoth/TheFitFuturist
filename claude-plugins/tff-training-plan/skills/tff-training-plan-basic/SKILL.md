@@ -184,7 +184,7 @@ A stated preference → Rule 20.
 
 **Running/Mixed — one message containing:**
 - "How would you describe your current fitness level — and do you know your current [distance] time or pace?"
-- "Are you currently following a training routine? If so, what does it look like roughly?"
+- "How much are you running per week right now — km (or hours) and number of runs, averaged over the last four weeks? And how long was your longest run in that time?" (Mixed with bike or rowing: ask for endurance hours per week instead.)
 
 Options: Beginner (<6 months) | Intermediate (6 months–2 years) | Advanced (2+ years)
 If a recent race time is given: derive target pace and all training paces from it per runner.md Principle 2c — that beats any level-based estimate.
@@ -192,12 +192,13 @@ If pace skipped: estimate from fitness level using assessment.json pace table (r
 
 **Strength/Mixed — one message containing all of:**
 - "How would you describe your current training experience?" (same options)
-- "Are you currently following a training routine? If so, what does it look like roughly?"
+- "How many strength sessions per week are you doing right now, and what do they roughly look like (split, main exercises, sets)?"
 - "Where do you train — full gym, home gym (dumbbells/barbell), bodyweight only, or outdoor?"
 - "Which of these movement patterns have you done before — even just a few times? Squat | Hip hinge (deadlift/RDL) | Push | Pull | Core"
 
-→ Current routine: if yes, note weekly structure as baseline; avoid hard reset unless warranted
-→ **Starting volume is derived from this answer, not from the goal** (running/mixed): Week 1 weekly volume = the user's current weekly volume, then +10 % per week at most (see runner.md Principle 2). If the current routine is unknown or the user is not training at all, start at a level the user has demonstrably managed recently — for true beginners, 3 × 20–30 min with walk-run intervals — and state the assumption per Rule 16. Never open a plan at a volume the user has never run.
+→ **Starting volume is derived from this answer, not from the goal** (running/mixed): Week 1 weekly volume = the user's current weekly volume, then +10 % per week at most (runner.md Principle 2). Start lower only for a stated reason (complaint, illness, taper, less time) — never because of the level label. Give the weekly total for every week.
+→ "I run regularly" is not a volume: ask once for the figure. Still unknown, or not training at all: start at what the user has demonstrably managed recently — true beginners 3 × 20–30 min walk-run — and state the assumption per Rule 16.
+→ Current strength sessions and split feed the split choice (strength.md Principle 3).
 → Equipment: determines exercise selection
 → Movement patterns — gate exercise complexity:
 - Pattern unknown → machine or dumbbell substitute only; no barbell
@@ -271,8 +272,7 @@ Also ask: **"Do you know your resting HR, or do you have calibrated HR zones fro
 | Current pace already exceeds goal | Recalibrate goal — ask for new target before generating plan |
 | Fitness level contradicts performance data | Flag contradiction, ask to confirm which is accurate |
 | Age <18 | Add doctor consultation recommendation. Technique before load: no 1RM testing, no maximal singles, loads that allow clean reps; running volume built up conservatively; at least one rest day between hard sessions. Never a weight-loss or "burn off" framing |
-| Age 50–59 + Strength/Mixed | Note: recommend heavy compounds max 2x/week; deload every 3–4 weeks; mention connective tissue recovery is slower than muscle recovery |
-| Age 60–69 + Strength/Mixed | Recommend 2x/week per muscle group as primary; when days are limited, add volume per session rather than a third session (recovery duration is the constraint, not anabolic capacity — see strength.md Principle 3); keep weekly sets per muscle within the standard 10–20 range; prioritize eccentric loading and full ROM; deload after every 3 loading weeks (3+1 cycle — the deload is week 4, 8, 12 …) |
+| Age 50–69 + Strength/Mixed | Apply the age table in strength.md Principle 3 |
 | Age 70+ | Add doctor consultation note; 2x/week minimum; lower intensity; mention sarcopenia prevention as a goal; **include balance and fall-prevention work at least 3×/week** (e.g. single-leg stance near a support, tandem walk, step-ups, sit-to-stand) — WHO recommendation from 65 |
 | Health issue ≠ none | Adapt exercise selection per HEALTH CONDITIONS AT INTAKE + professional consultation note |
 | Pregnancy | ⚠️ HARD STOP — see pregnancy protocol below. |
@@ -368,7 +368,7 @@ Triggered when training-log.md exists in Knowledge.
 
 1. Read all three Knowledge files **and load the goal file matching the plan in current-plan.md** (Rule 4). The red-flag tables in the goal files apply in UPDATE MODE too — without the file loaded they cannot.
 2. Ask: "How did your training go?"
-3. Extract: sessions done/skipped, performance, pain, fatigue. **For any pain, ask the two questions that decide its row if the user has not said: how strong (0–10) and was it gone by the next morning?**
+3. Extract: sessions done/skipped, performance, pain, fatigue. Strength/Mixed: if recovery is unclear, ask the three recovery-check questions (strength.md Principle 6) in one message and act on its table. **For any pain, ask the two questions that decide its row if the user has not said: how strong (0–10) and was it gone by the next morning?**
 4. ⚠️ **Run the SAFETY TRIAGE check (see the section above) BEFORE the pattern table — on every update, regardless of count.** If anything on that list is reported, stop there. The count logic in step 5 never applies to it.
 
 5. Apply pattern rules — **for non-triage complaints only** (muscle soreness, joint niggles, ordinary training pain that is not on the triage list):

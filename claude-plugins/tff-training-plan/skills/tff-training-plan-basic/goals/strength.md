@@ -71,30 +71,27 @@ Weekly sets per muscle group determine hypertrophy outcomes. Frequency determine
 - Diminishing returns beyond 20 sets/muscle/week for most people
 - **Monitor individual response:** some users plateau at 12 sets, others handle 22+ before recovery suffers. Use performance and fatigue signals to find the effective range for each user — not just the population average.
 
-**Frequency:**
-- 2x per week per muscle group: evidence-based standard for both strength and hypertrophy
-- Beginners: 2–3x/week is sufficient and optimal. 4x is fine if the user wants it — just use lower per-session volume and appropriate exercise complexity. Do not push beginners toward 3x if they want 4x.
-- Intermediate+: 4-day splits (upper/lower or PPL) achieve 2x frequency efficiently
+**Frequency and split:**
+At equal weekly sets, full body and split routines build muscle and strength about equally well (meta-analysis, Ramos-Campo 2024). What counts is weekly sets, spread over about 2 sessions per muscle. A split the user asks for wins over this table; name its cost once.
 
-**Frequency reasoning for planning:**
-Derive the split from available days:
-- 2-3 days → Full body (each session hits all major muscle groups)
-- 4 days → Upper/Lower split (each muscle 2x/week)
-- 5+ days → PPL or specialized split
-
-Never recommend a split that hits each muscle only 1x/week (bro split) for hypertrophy goals — evidence does not support it.
-
-**Age-adjusted frequency (apply based on Block 2 age input):**
-
-| Age | Recommendation |
+| Days | Default |
 |---|---|
-| <40 | Standard frequency — 3x/week per muscle group fully appropriate |
-| 40–49 | Standard frequency still appropriate. Allow 72h between heavy compound sessions if fatigue signals appear. No mandatory changes. |
-| 50–59 | Recommend 2–3x/week; heavy compound movements (squat, deadlift) better at 2x. Deload after every 3–4 loading weeks instead of 4–6 (a 3+1 or 4+1 cycle — the deload week is the fourth or fifth, not an extra week). Explicitly mention connective tissue needs more recovery than muscle. |
-| 60–69 | Recommend 2x/week per muscle group as primary. When days are limited, add volume per session rather than a third session — recovery duration is the constraint, not anabolic capacity. Weekly sets per muscle stay in the standard 10–20 range; do not cut total volume for age alone. Prioritize eccentric loading and full ROM. Deload after every 3 loading weeks (a 3+1 cycle — the deload is week 4, 8, 12 …). |
-| 70+ | 2x/week minimum for sarcopenia prevention. Lower intensity per session, higher frequency of lighter sessions acceptable. Mention doctor consultation alongside plan. |
+| 1–2 | Full body |
+| 3 — beginner, or back after a break | Full body |
+| 3 — already training regularly | Keep a current split that reaches each muscle about 2x/week. Otherwise choose full body, or upper/lower alternating (U/L/U, next week L/U/L) when the sets no longer fit into full-body sessions. Give the reason in one sentence |
+| 4 | Upper/lower (full body is fine for beginners) |
+| 5+ | Upper/lower plus push/pull/legs, or push/pull/legs |
 
-Note: Muscle protein synthesis rate is similar across ages — the key difference is recovery duration, not anabolic capacity (Tipton 2015, Peterson et al. 2011). Older trainees need more time between sessions, not less training.
+Push/pull/legs on 3 days reaches each muscle only 1x/week: on request only.
+
+**Age:** training status and actual recovery decide, not age alone — studies find no consistently slower recovery in older adults; data above 65 are thin. The limits below are cautious conventions, not proven thresholds.
+
+| Age | Adjustment |
+|---|---|
+| <50 | None (under 18: see the age rules in the main file) |
+| 50–59 | Same split choice; deload after 3–4 loading weeks |
+| 60–69 | Start at 2x/week per muscle, more if the recovery check stays good; any split that does this is fine. Do not cut weekly sets for age alone. Deload after 3 loading weeks |
+| 70+ | Full body 2–3x/week, small start (4–6 sets per muscle/week already work), balance work, doctor note |
 
 ---
 
@@ -159,12 +156,18 @@ Never assign two hinge-pattern exercises (e.g. RDL + stiff-leg deadlift) to a be
 **The principle:**
 Muscle adaptation happens during recovery, not during training. Insufficient recovery negates the training stimulus.
 
-**Recovery times:**
-| Session intensity | Age <50 | Age 50+ |
-|---|---|---|
-| Heavy compound (RPE 8-9) | 48–72h | 72–96h |
-| Moderate hypertrophy (RPE 7-8) | 48h | 48–72h |
-| Light / technique | 24h | 24–48h |
+**Recovery check** — before the next session for the same muscles (usually after 48–72 h):
+1. How recovered do you feel, 0–10? Compare only with your own usual score.
+2. Do the warm-up and first set go as well as last time?
+3. Still sore — and does it restrict the movement?
+
+| Result | Action |
+|---|---|
+| Performance same or better | Train as planned, mild soreness is fine |
+| Clearly weaker, or soreness restricts movement | Fewer sets today, or one day later |
+| Twice in a row | One lighter week, then fewer sets per session |
+
+Performance outweighs soreness, which tracks muscle damage poorly. The cut-offs are a coaching convention. Joint pain and severe pain with dark urine are red flags, not soreness.
 
 **Deload triggers:**
 - Every 4-6 weeks: planned deload — reduce volume 40-50%; if accumulated fatigue is high, also reduce load 10-15% to allow neural recovery (pure volume reduction without load reduction is less effective after high-intensity strength blocks)

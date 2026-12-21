@@ -1,7 +1,7 @@
 {
   "name": "tff-training-plan",
   "displayName": "TheFitFuturist Training Plan",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "Asks about your goal, schedule, training history and health first, then builds a running, strength or mixed training plan and adapts it from your session feedback.",
   "author": {
     "name": "TheFitFuturist",

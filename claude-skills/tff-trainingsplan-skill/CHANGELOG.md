@@ -2,6 +2,32 @@
 
 Format: append only. Never delete entries.
 
+## v2.9.0 — 2026-12-21 — Current volume, split choice, and recovery instead of age
+
+### Changed
+
+- Block 4 asks for the current weekly volume as a number (km or hours, number of runs, longest run in the last four weeks) and for current strength sessions with split and sets. "I run regularly" gets one follow-up question.
+- Week 1 does not start below the current running volume without a stated reason. The level label never lowers it.
+- strength.md: the split now depends on available days and training status, not on days alone. On 3 days, someone already training keeps a working split, or gets full body or alternating upper/lower with a one-sentence reason. Push/pull/legs on 3 days stays available on request, with its cost named.
+- strength.md: the statement that older trainees need more time between sessions is gone. A 2025 meta-analysis found no difference in strength loss at 24 and 72 h; data above 65 are thin. The remaining age limits are labelled as cautious conventions. Dropped: the cap of two heavy sessions a week and the connective-tissue note from age 50.
+- strength.md: the table of recovery hours by age is replaced by a recovery check (how recovered 0–10, first set as good as last time, does soreness restrict movement) with a result table. The cut-offs are a coaching convention. UPDATE MODE asks the three questions when recovery is unclear.
+
+### Length
+
+SKILL.md 8,107 → 8,094 words, strength.md 2,168 → 2,172.
+
+### What the replay showed — honestly
+
+40 simulated conversations, 13 personas, Claude Sonnet 5.5, 2 runs each; 7 personas old (v2.8.0) vs new, 6 new only. Blind evaluation. All files were given to the model at once, so triggering and file loading were not tested.
+
+- Age used as a blanket reason for more recovery (ages 52 and 66): old 4 of 4, new 0 of 4.
+- Two weak sessions in a row, lighter week and fewer sets afterwards: old 1 of 2, new 2 of 2.
+- Vague "not recovered" with stable performance, no deload added: old 0 of 2, new 1 of 2.
+- Mild soreness with better performance: plan unchanged in 2 of 2, old and new.
+- The recovery check also appeared in new strength plans in 4 of 6 cases, often shortened.
+- Current volume: the old version already asked for it. In an earlier run it opened a 40 km/week "beginner" at about 24 km once in 2 runs; the new version did not (4 of 4 at about 40 km).
+- Beta blocker (no bpm zones) and chest pressure (no plan): 2 of 2 each.
+
 ## v2.8.0 — 2026-12-21 — Heart-rate zones without a resting HR were a zone too low
 
 ### Fixed: age-based zones

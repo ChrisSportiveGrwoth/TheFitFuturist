@@ -109,7 +109,7 @@ Note: Muscle protein synthesis rate is similar across ages — the key differenc
 Sets taken close to failure produce more hypertrophic stimulus than comfortable sets. But failure every set accumulates fatigue rapidly.
 
 **Evidence-based approach — compound vs. isolation distinction:**
-- **Compound movements** (squat, deadlift, bench, row): RIR 3-5 is optimal. Training closer to failure adds fatigue without proportional hypertrophic benefit and increases injury risk. Recent meta-analyses (Lasevicius 2022, Refalo 2022) confirm similar hypertrophy across RIR 1-6 when volume is equated.
+- **Compound movements** (squat, deadlift, bench, row): RIR 2-3 for most working sets (RPE 7-8); RIR 4-5 is fine for the first week of a block and for technique-limited lifters. Training closer to failure than RIR 1-2 adds fatigue without proportional hypertrophic benefit and increases injury risk. Recent meta-analyses (Lasevicius 2022, Refalo 2022) confirm similar hypertrophy across RIR 1-6 when volume is equated.
 - **Isolation exercises** (curl, lateral raise, leg extension): RIR 1-3 — closer to failure is more important here; less CNS fatigue, easier to recover from.
 - Beginners: RIR 4-6 on all movements — priority is movement pattern learning, not proximity to failure.
 - Advanced: occasional true failure sets on isolation work acceptable; avoid on compounds.
@@ -117,7 +117,7 @@ Sets taken close to failure produce more hypertrophic stimulus than comfortable 
 **RPE scale for planning:**
 - RPE 6: Could do 4+ more reps — warm-up only
 - RPE 7: Could do 3 more reps
-- RPE 8: Could do 2 more reps — most working sets
+- RPE 8: Could do 2 more reps — most working sets (compounds RPE 7-8, isolation RPE 8-9)
 - RPE 9: Could do 1 more rep — occasional
 - RPE 10: True failure — use sparingly
 

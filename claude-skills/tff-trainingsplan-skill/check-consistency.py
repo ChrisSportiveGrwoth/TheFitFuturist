@@ -380,6 +380,23 @@ check("count semantics: a complaint current at intake starts at 0",
       "also for a complaint the user has right now at intake" in SKILL)
 
 
+# --- v2.8.0: own bands per HR method, first-report pain, new triage rows ------
+_hz = json.loads(ASSESS_RAW)["hr_zone_calculation"]
+check("age-based zones do not reuse the Karvonen bands",
+      not any(_hz["age_based"]["zones"][z].split("%")[0] == _hz["karvonen"]["zones"][z].split("%")[0] for z in ("Z1", "Z2", "Z3", "Z4")))
+for _z in ("Z1", "Z2", "Z3", "Z4", "Z5"):
+    _row = next((l for l in RUNNER.splitlines() if l.startswith(f"| {_z} |")), "")
+    for _m in ("karvonen", "age_based", "lthr_field_test"):
+        _band = _hz[_m]["zones"][_z].split("%")[0].strip() + "%"
+        check(f"runner.md {_z} band matches assessment.json ({_m})", f"| {_band} |" in _row, _band)
+check("field test uses the last 20 of 30 minutes", "last 20 minutes" in RUNNER and "last 10 min" not in RUNNER)
+for _t in ("cauda equina", "heat stroke", "hyponatraemia", "rhabdomyolysis", "locks, catches or gives way", "bone stress injury"):
+    check(f"SAFETY TRIAGE covers: {_t}", _t in TRIAGE)
+check("a strong first pain report is not just logged", "it never makes a bad first report harmless" in SKILL)
+check("Block 2 asks about medication", "regular medication" in SKILL)
+check("README version matches SKILL.md", f"v{versions[0]}" in (HERE / "README.md").read_text(encoding="utf-8").splitlines()[0])
+
+
 # --- report -----------------------------------------------------------------
 failed = [(n, d) for n, ok, d in results if not ok]
 for name, ok, detail in results:

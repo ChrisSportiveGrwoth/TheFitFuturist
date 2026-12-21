@@ -87,15 +87,15 @@ Alternate emphasis every 4-6 weeks rather than trying to develop both qualities 
 This reduces chronic interference while building both qualities over time.
 
 **Intensity distribution for concurrent athletes:**
-Concurrent athletes should avoid heavy Z3 (threshold) accumulation — Z3 work generates disproportionate fatigue that interferes with both strength adaptations and high-quality endurance sessions. Use a polarized approach:
+Concurrent athletes should avoid heavy Z3 (steady tempo, "grey zone") accumulation — Z3 work generates disproportionate fatigue that interferes with both strength adaptations and high-quality endurance sessions. Use a polarized approach:
 - ~80% of endurance sessions at Z1-2 (easy, conversational)
-- ~20% at Z4-5 (hard intervals, tempo)
-- Minimize sustained Z3 work (tempo runs at lactate threshold) during strength-emphasis blocks
+- ~20% at Z4-5 (threshold intervals and VO2max intervals)
+- Minimize sustained Z3 work (steady tempo, the "grey zone" between easy and threshold) during strength-emphasis blocks
 
 This reflects the polarized training evidence (Stöggl & Sperlich 2014) applied specifically to concurrent athletes, where recovery capacity is already under greater demand.
 
 **Deload frequency:**
-Every 3-4 weeks (more frequent than single-sport): reduce both modalities by 30-40%.
+Every 3-4 weeks (more frequent than single-sport): reduce both modalities by 30-40%, in the same week. **For mixed plans this rule replaces the deload rules in runner.md (3+1) and strength.md (every 4-6 weeks)** — one deload week for the whole plan, not two staggered ones. Age rules in SKILL.md VALIDATION RULES (e.g. 3+1 from age 60) still apply when they are stricter.
 
 ---
 

@@ -7,6 +7,7 @@
 !chatgpt-skills/tff-training-coach/project-setup/build-reference.py
 !chatgpt-skills/tff-nutrition-coach/check-consistency.py
 !chatgpt-skills/tff-nutrition-coach/build-reference.py
+!claude-plugins/build-plugin.py
 eval-log.md
 eval-rubric*.md
 eval-summary.md

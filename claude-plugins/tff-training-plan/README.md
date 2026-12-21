@@ -39,6 +39,20 @@ Claude asks what it needs to know and shows what changes. For this to work in a 
 - It gives no diet plans and no advice on medication.
 - Claude can be wrong. Read the plan before you follow it and check that your age, days, target date and complaints are reflected.
 
+## Safety and liability
+
+**Use at your own risk.** The plans are written by an AI and can contain
+mistakes. They are general training information for adults and replace neither
+medical advice nor a coach. Check with a doctor before you start if you have
+complaints or a medical condition, take medication or are pregnant. Stop
+immediately if you get chest pain, dizziness, breathlessness or severe pain, and
+seek medical help.
+
+TheFitFuturist and Sportive Growth Ltd. provide this free of charge and guarantee
+neither accuracy nor training results. For intent, gross negligence and injury to
+life, body or health, the statutory rules apply, as they do for product liability.
+Beyond that, liability is excluded to the extent permitted by law.
+
 ## Your data
 
 Claude asks for age, current complaints, injury history, regular medication and training data, because the plan depends on them. You can decline any of it and get a less specific plan or none. The plugin sends nothing anywhere, and TheFitFuturist receives none of it. What you type stays in your Claude conversation under your agreement with Anthropic. The three summary files are text in the chat; you decide whether to save them.

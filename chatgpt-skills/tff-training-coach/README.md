@@ -98,12 +98,20 @@ tff-training-coach/
 
 ## Disclaimer
 
-**Use at your own risk.** This is an instruction set for a language model, not a
-coach and not a medical device. Output varies between runs, model versions and
-contexts. Nothing here is medical, health or professional coaching advice. Consult
-a qualified professional before starting any training program. TheFitFuturist and
-Sportive Growth Ltd. accept no liability for injury, health issues or other damage
-arising from use of this skill or the plans it generates.
+**Use at your own risk.** The plans are written by an AI and can contain
+mistakes. They are general training information for adults and replace neither
+medical advice nor a coach. Check with a doctor before you start if you have
+complaints or a medical condition, take medication or are pregnant. Stop
+immediately if you get chest pain, dizziness, breathlessness or severe pain, and
+seek medical help.
+
+This is an instruction set for a language model, not a coach and not a medical
+device. Output varies between runs, model versions and contexts.
+
+TheFitFuturist and Sportive Growth Ltd. provide this free of charge and guarantee
+neither accuracy nor training results. For intent, gross negligence and injury to
+life, body or health, the statutory rules apply, as they do for product liability.
+Beyond that, liability is excluded to the extent permitted by law.
 
 ## License
 

@@ -1,10 +1,10 @@
 # Deviations from the Claude edition
 
 This file lists every difference between the ChatGPT edition
-(`chatgpt-skills/tff-training-coach`, 2.7.0-chatgpt.1) and the Claude edition
+(`chatgpt-skills/tff-training-coach`, 2.8.0-chatgpt.1) and the Claude edition
 (`claude-skills/tff-trainingsplan-skill`, v2.5.1). Nothing else was changed:
 the assessment, the planning logic, the goal files and the validation rules are
-the v2.5.1 content, plus the v2.6.0 changes listed in section E and the v2.7.0 changes in section F. Version numbers named further down refer to the release that
+the v2.5.1 content, plus the v2.6.0 changes listed in section E the v2.7.0 changes in section F and the v2.8.0 changes in section G. Version numbers named further down refer to the release that
 introduced a given change and are deliberately historical.
 
 **Testing status:** the v2.4.0 content was evaluated against 41 test personas on Claude. The
@@ -317,3 +317,19 @@ the Claude edition:
 
 The project path (instructions + reference file) has not been run; it depends on
 the model retrieving the reference's preference and intake sections.
+
+## G. Ported from the Claude edition v2.8.0
+
+Taken over unchanged in substance; background is in the Claude edition's CHANGELOG.
+
+| Change | Skill path (`SKILL.md` + goal files) | Project path |
+|---|---|---|
+| % max HR has its own bands (Z2 72–80 %); without a resting HR, zones used to be about a full zone too low | `runner.md` Principle 6, `assessment.json` | Running section of the reference |
+| Field test: 30 min, average of the last 20; % LTHR zones | same | same |
+| More triage signals | SAFETY TRIAGE | emergencies in the instructions, full list in "Further warning signs" |
+| Medication question, diabetes and asthma rows, age rules | Block 2, intake table, validation rules | health block, "Medication and age", intake table |
+| First pain report is logged only when mild and passing | update-mode table | update rules |
+| RIR and mixed-plan deload contradictions | `strength.md`, `mixed.md` | Strength and Mixed sections |
+
+**Testing status.** Consistency checks for both paths, plus a three-case smoke test of
+the project path with a Claude model. Not run in ChatGPT or on an OpenAI model.

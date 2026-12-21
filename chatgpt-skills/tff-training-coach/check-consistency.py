@@ -399,6 +399,16 @@ check("project instructions point to preferences and intake health",
       "**Preferences.**" in PROJ and "never dropped silently" in PROJ
       and "preference and intake health rules" in PROJ and "current ones shape the first plan" in PROJ)
 
+# --- v2.8.0 port: own bands per HR method, further warning signs ---------------
+for _name, _t in (("runner.md", RUNNER), ("reference", REF)):
+    check(f"{_name}: Z2 carries separate bands per method", "| 60-70% | 72-80% | 85-89% |" in _t)
+    check(f"{_name}: field test uses the last 20 minutes", "last 20 minutes" in _t and "last 10 min" not in _t)
+for _t in ("cauda equina", "heat stroke", "hyponatraemia", "rhabdomyolysis", "bone pain"):
+    check(f"warning sign in skill and reference: {_t}", _t in SKILL and _t in REF)
+check("project instructions carry the new emergencies", "saddle numbness" in PROJ and "Dark urine" in PROJ)
+check("medication is asked on both paths", "regular medication" in SKILL and "regular medication" in PROJ)
+
+
 # --- report -----------------------------------------------------------------
 failed = [(n, d) for n, ok, d in results if not ok]
 for name, ok, detail in results:

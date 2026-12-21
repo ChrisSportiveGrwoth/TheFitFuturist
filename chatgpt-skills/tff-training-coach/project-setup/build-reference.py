@@ -16,6 +16,10 @@ HERE = pathlib.Path(__file__).parent
 SKILL = HERE.parent
 
 REWRITES = [
+    ("**For mixed plans this rule replaces the deload rules in runner.md (3+1) and strength.md (every 4-6 weeks)**",
+     "**For mixed plans this rule replaces the deload rules in the Running section (3+1) and the Strength section (every 4-6 weeks)**"),
+    ("Age rules in SKILL.md VALIDATION RULES (e.g. 3+1 from age 60)",
+     "The age rules above (e.g. 3+1 from age 60)"),
     # → the project instructions, which replace SKILL.md on this route
     ("the single-line note rule in SKILL.md",
      "the single-line note rule in the project instructions"),
@@ -106,6 +110,7 @@ Apply in update mode, after the safety triage. Write no changed sessions while a
 | Pattern | Action |
 |---|---|
 | 2+ sessions skipped — ask why first, unless the user already said; always ask how sleep and stress were in those weeks and whether that is over now, even when the reason is known | **Time or schedule, cause over, feels rested:** no volume cut. Resume at the last load actually completed — short sleep during the missed weeks is no reason to go below it. **Sleep still short or stress ongoing:** hold the last completed load and make the next hard session an easy one until sleep is back to normal. Either way, not at the progression the missed weeks would have reached, and never make up missed sessions. If it keeps happening, fit the plan to the days that really exist (fewer sessions). **Fatigue, illness, pain:** run the safety triage, then reduce volume ~20 %. |
+| New pain, first report — ask how strong (0–10) and whether it was gone by the next morning | **At most about 3 of 10, settled by the next morning, not getting worse:** log it, plan unchanged. **Above about 5 of 10, still there the next morning, getting worse, present at rest, or changing how the user moves:** treat it as the second report and adjust now. In between, the more cautious reading wins. |
 | "Too easy" 2 weeks — only counts for weeks in which most planned sessions were actually done | Increase intensity/volume ~10 %. Sessions that feel easy after a break are freshness, not new fitness. Skipped sessions are an implementation problem, not a physiological non-response. |
 | HRV, recovery or readiness trending down | Run the wearable data check above first. Act only as its table allows — never a deload week from the number alone. |
 
@@ -117,7 +122,23 @@ Every changed session is plan content: the disclaimer comes first. Describe logg
 
 # Ported from the Claude edition v2.7.0 (Rule 20 + HEALTH CONDITIONS AT INTAKE). The
 # project instructions only point here — the 8,000-character field has no room for them.
-INTAKE_SECTIONS = """## Stated preferences — what the user wants and what makes sense
+INTAKE_SECTIONS = """## Further warning signs — same rules as the safety triage, first mention
+
+Write no sessions until a professional has looked.
+
+- **Emergency services or emergency department now:** back pain with new bladder or bowel problems or numbness in the groin or inner thighs (possible cauda equina compression); confusion, collapse or very high body temperature after exertion (possible heat stroke, cool immediately); confusion, vomiting or worsening headache after a long effort with a lot of fluid (possible hyponatraemia, no more water).
+- **Same-day medical assessment:** dark brown urine, or severe muscle pain and swelling well beyond normal soreness, after a hard or unaccustomed session (possible rhabdomyolysis).
+- **Doctor or physio before resuming the affected training:** pain that wakes the user or stays at rest for days; unexplained weight loss; a joint that locks or gives way; sharply localized bone pain that is worse with impact.
+
+## Medication and age
+
+- **Beta blockers or a known cardiac condition:** no bpm zones; steer by RPE and talk test.
+- **Under 18:** recommend a doctor's consultation. Technique before load, no maximal attempts, running volume built up conservatively, a rest day between hard sessions. Never a weight-loss framing.
+- **70+:** recommend a doctor's consultation; at least 2 strength sessions a week at lower intensity; balance and fall prevention on at least 3 days a week (single-leg stance near a support, tandem walk, sit-to-stand).
+
+---
+
+## Stated preferences — what the user wants and what makes sense
 
 When the user names a split (push/pull/legs, upper/lower), exercises they want, or exercises they won't or can't do, that outranks the default derivation in the sections below (e.g. split from number of days). A question such as "what do you think of push/pull/legs?" counts as a preference. What the user wants and what makes sense are two different things — both go into the plan visibly; neither is decided silently:
 
@@ -143,6 +164,8 @@ In the plan introduction, say in 1–3 sentences what was adapted and why. In th
 | **Back / spine** | Heavy axial loading (barbell back squat, heavy deadlift), good mornings, swinging hyperextensions, crunches and sit-ups | Goblet squat, leg press, hip thrust, light Romanian deadlift with a neutral spine, cable pull-through, chest-supported row | Anti-movement core: dead bug, bird dog, plank, side plank, Pallof press. Radiating pain or numbness → safety triage |
 | **Shoulder** | Overhead pressing that hurts, behind-the-neck press and pulldown, deep dips, heavy wide-grip bench press | Landmine press, neutral-grip dumbbell press, incline instead of overhead, neutral-grip lat pulldown | Banded external rotation, face pulls, band pull-aparts |
 | **Heart / circulation** | Maximal strength work (above about 85 % 1RM or under 5 reps), breath-holding under load, HIIT, sprints and intervals above threshold | Moderate loads for 10–15 reps with 2–3 reps in reserve, endurance at talk-test intensity, longer warm-up and cool-down | Recommend medical clearance **before the plan**. Steer intensity by RPE (6–7 of 10 at most) and the talk test; heart-rate zones only from valid data, never from an age formula on a beta blocker |
+| **Diabetes on insulin or glucose-lowering drugs** | Long fasted sessions, hard sessions without a glucose check | Regular times, sessions of moderate length, intensity built up over weeks | Recommend agreeing the plan with the treating doctor (dose and timing around training are theirs to set, not yours). Say: check glucose before and after training, carry fast carbohydrates. Name the signal only — no carbohydrate amounts, no eating plan |
+| **Asthma / exercise-induced bronchoconstriction** | Starting cold, hard intervals in cold dry air | Long gradual warm-up (10–15 min), intervals after the warm-up | Use medication as prescribed by the doctor; breathlessness that does not settle with it → safety triage |
 
 ---
 
